@@ -1,22 +1,25 @@
-# 参与落笔开发
+# 想一起改落笔？
 
-遇到问题时，先尝试用内置示例和模拟器复现。请说明 macOS 版本、应用版本、操作顺序、期望结果和实际结果。涉及套写时，附上纸张尺寸、缩放比例、当前页和 A 点位置。请用合成示例替换个人资料。
+最容易帮上忙的一件事，是把你碰到的问题说得让我能在自己电脑上再碰一次。
 
-## 从哪里开始读
+拿之前那个 A 点拖不动的问题举例。「回零不准」听上去像电机丢步。再多说一句「第一页能拖，换了张同样大的纸，第二次拖十字它就不走了」，我就知道该先去看换页时界面记住了什么。
 
-| 要改的内容 | 源码入口 |
-| --- | --- |
-| 窗口、手稿与恢复 | `Main.swift`、`Workspace.swift`、`Studio.swift`、`StudioFiles.swift` |
-| 页面坐标、文字、表格与曲线 | `Model.swift`、`Layout.swift`、`Fields.swift`、`Templates.swift` |
-| 单线笔迹、压线检查与导出 | `Ink.swift`、`Overlap.swift`、`PlotDrawing.swift` |
-| 纸面选点、预览与设备界面 | `Stage.swift`、`DeviceArt.swift`、`DeviceView.swift` |
-| 轨迹、状态机与串口 | `Registration.swift`、`Toolpath.swift`、`Controller.swift`、`Transport.swift` |
-| 草稿与可选的 Codex 连接 | `Bridge.swift`、`LiveLink.swift`、`CodexEdit.swift` |
+[开个 Issue](https://github.com/richardsh3n/luobi/issues/new?template=bug.md)，写上机器型号、Mac 和落笔版本。能用示例稿复现最好。涉及纸面位置时带上页码、缩放和 A 点位置。别把真实报告、字库或设备地址传上来。
 
-以上文件在 [Sources](Sources/) 目录下。应用使用 SwiftUI、AppKit 和 macOS 系统框架。开发时运行 `bash build.sh ./preview-build preview`。普通构建运行 `bash build.sh`，生成 arm64 本地签名应用。
+## 直接看代码的话
 
-## 提交前
+入口都在 [Sources](Sources/)。
 
-选择与修改相关的[离线测试](Tests/README.md)，在 PR 里写清楚验证了什么、还有什么未验证。涉及真实运动的改动请附模拟端口回归，说明连接丢失、报警和停止路径。不要求连接真实机器。涉及界面的改动尽量附上使用内置示例的截图。
+- 选点和换页先看 `Stage.swift`、`DeviceArt.swift`、`DeviceView.swift`。想知道换页后保留了什么，接着看 `Studio.swift` 和 `StudioFiles.swift`。
+- 想加一张自己的表，先看 `Templates.swift`。字段和图线的关联在 `Fields.swift`，排版在 `Layout.swift`。
+- 字怎么变成一笔一笔的线，见 `Ink.swift`。底图会不会压到字、导出到底画了什么，见 `Overlap.swift` 和 `PlotDrawing.swift`。
+- 从纸面到机器，依次看 `Registration.swift`、`Toolpath.swift`、`Controller.swift`、`Transport.swift`。
+- 接其他工具，从 [Bridge.md](Bridge.md) 和 `Bridge.swift` 开始。当前窗口的连接看 `LiveLink.swift`，选段改稿看 `CodexEdit.swift`。
 
-请确认你有权贡献代码或数据。原创代码按本项目 GPL-3.0-only 许可提交。引入第三方文件时保留来源、修改说明和相应许可。不要提交本地账号、原始笔记、个人手稿或凭据。
+## 发 PR 前
+
+普通构建跑 `bash build.sh`。要调试界面或截图，跑 `bash build.sh ./preview-build preview`。[测试目录](Tests/README.md)里按问题列出了对应脚本。
+
+写清改之前、改之后分别是什么表现，附上跑过的测试。界面改动最好有张示例截图。动到设备控制的，请用模拟端口覆盖断连、报警和停止，不用拿真机冒险复现。
+
+只提交自己有权公开的内容。原创代码按 GPL-3.0-only 贡献，第三方文件请保留来源、修改说明和许可，并更新[这份清单](THIRD_PARTY.md)。

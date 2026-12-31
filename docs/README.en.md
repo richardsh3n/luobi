@@ -1,18 +1,30 @@
 # Luobi · 落笔
 
-[中文](../README.md) · [Sample worksheet](../Resources/Engine.pdf) · [Build and tests](../CONTRIBUTING.md)
+I sat down to write an engine lab report and ended up writing a Mac app for my pen plotter.
 
-Luobi is a native macOS workspace for Chinese handwriting and pen plotters. The interface is in Simplified Chinese.
+[中文](../README.md) · [Download source](https://github.com/richardsh3n/luobi/archive/refs/heads/main.zip) · [Sample sheets](../Resources/Engine.pdf)
 
-We started with a stack of preprinted lab sheets. The numbers were already in a spreadsheet. Getting them onto paper meant fitting decimals between narrow rules, keeping graphs in sync and finding a new reference point every time we changed sheets.
+![Nine rows of readings being written in a printed form, followed by the torque curve](torque.gif)
 
-Luobi keeps the printed page and the strokes you add on separate layers. Import a scan or PDF, position fields in millimetres, link plots to table columns and watch the pen path before writing. Export the new strokes alone as PDF, SVG or PNG. You can do all of this without connecting a plotter.
+*Three columns and one plot from page 3, replayed from Luobi’s stroke paths. My plotter is considerably slower.*
 
-![Luobi displaying a synthetic engine study with four plots linked to one table](workspace.png)
+That point at the top of the curve is 26.3 N·m at 1,700 rpm. It’s also sitting right there in the second column. I already had the numbers and the plot on my Mac. Now I had to put them on a sheet of paper that already had half the job printed on it.
 
-## Try it offline
+Getting a pen to write “26.3” was one thing. Getting it into the right box, without tracing the box again, was the part I cared about. Then I turned the page.
 
-Build with full [Xcode 26 or newer](https://developer.apple.com/support/xcode/) at `/Applications/Xcode.app`, including the macOS 26 SDK or later. Complete Xcode's first launch before building. The compiler needs the Foundation Models macros. The deployment target is macOS 14 on Apple silicon. System-model-assisted layout requires macOS 26 or later and an available model. Older runtime versions have not all been tested.
+![Luobi running on macOS with four plots linked to the same table](workspace.png)
+
+## Try breaking the curve
+
+The app opens on this page. Click **编辑本页数据** on the right. Find the row for **1700** and change **26.3** to **23.0**, then click **保存数据**. The peak in the top-left plot should turn into a dip. The power column stays as entered. Luobi plots the values you give it.
+
+Press **Shift–Command–B**. The printed grid disappears. The numbers stay exactly where they were. That’s what the pen will draw. **Command–B** brings the paper back.
+
+The [readings](../Resources/Engine-Demo.csv) are made up. You can try this whole thing without a plotter. Export the strokes as a PDF with **Command–E** or save one page as SVG with **Shift–Command–E**.
+
+## Build it
+
+The UI is in Simplified Chinese. You’ll need an Apple silicon Mac and full [Xcode 26 or newer](https://developer.apple.com/support/xcode/) in `/Applications/Xcode.app`. Open Xcode once to finish setup.
 
 ```bash
 git clone https://github.com/richardsh3n/luobi.git
@@ -21,14 +33,16 @@ bash build.sh
 open ./build/落笔.app
 ```
 
-The default project opens on page 3. Its readings are synthetic. Press **Shift–Command–B** to hide the form and inspect just the strokes. **Command–B** restores the overlay. **Command–E** exports an ink-only PDF. **Shift–Command–E** exports the current page as SVG.
+The build needs the macOS 26 SDK or newer for Foundation Models. The app targets macOS 14 and up. I haven’t tested every older release. Editing and export work offline. Codex is optional.
 
-In **零点与书写**, choose **模拟器** and then **进入模拟**. Select **重选 A 点** to place a paper reference and **完成点选** to finish. Drag the A badge or crosshair to refine its position. Each page has its own reference. Moving the marker on screen does not move the pen.
+## About the machine
 
-## Limits and privacy
+Mine is a Jinqian BtWriter. Start in **零点与书写 → 模拟器 → 进入模拟**. Drag the A badge or the crosshair to move the reference on paper. That gesture won’t jog the machine. Set a fresh reference when you change sheets.
 
-The hardware workflow was developed around a specific BtWriter setup. GRBL firmware alone does not establish compatibility. Matching devices can become ready automatically. Use the simulator first. Never rely on the app as a physical emergency stop. This public build was checked offline.
+A matching controller can become ready automatically. A GRBL label alone tells you very little about travel, axis direction or the pen lift. Check your own hardware before connecting. The public build was tested offline.
 
-Core editing and export run locally. Codex integration is optional. Online editing sends the selected content and request to the configured service. Projects may contain original scans and identifiable handwriting. Use synthetic examples for public issues.
+If you own a different machine, [tell me what it is and how far you got](https://github.com/richardsh3n/luobi/issues/new?template=bug.md). Even “it didn’t show up” is useful. Please leave out device IDs and personal handwriting.
 
-Original code is licensed under [GPL-3.0-only](../LICENSE). Font data and optional upstream research code have [separate licenses](../THIRD_PARTY.md).
+If this saved you a few pages of copying, I’d appreciate a star.
+
+[GPL-3.0-only](../LICENSE) · [Third-party licenses](../THIRD_PARTY.md)
