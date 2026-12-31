@@ -32,7 +32,8 @@
 
 ## 先用三分钟，不接机器
 
-需要 Apple 芯片 Mac、macOS 14 或更高版本，以及安装在 `/Applications/Xcode.app` 的完整 Xcode。首次打开 Xcode 完成工具初始化。日常编辑、预演和导出无需 API 密钥或云服务。
+- **从源码构建**　使用安装在 `/Applications/Xcode.app` 的完整 Xcode 26 或更新版本，需含 macOS 26 或更高版本 SDK。首次打开 Xcode 完成工具初始化。编译器需要解析 [Foundation Models](https://developer.apple.com/documentation/foundationmodels) 的宏，单独安装命令行工具不够。开发机系统要求见 [Xcode 兼容表](https://developer.apple.com/support/xcode/)。
+- **运行应用**　构建目标为 Apple 芯片、macOS 14 及以上。日常编辑、预演和导出无需 API 密钥或云服务。系统模型辅助排版仅在 macOS 26 或以上且模型可用时启用。旧系统未逐版实测。
 
 ```bash
 git clone https://github.com/richardsh3n/luobi.git

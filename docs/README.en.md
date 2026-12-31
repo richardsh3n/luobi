@@ -12,7 +12,7 @@ Luobi keeps the printed page and the strokes you add on separate layers. Import 
 
 ## Try it offline
 
-Use an Apple silicon Mac running macOS 14 or later with full Xcode installed at `/Applications/Xcode.app`. Complete Xcode's first launch before building.
+Build with full [Xcode 26 or newer](https://developer.apple.com/support/xcode/) at `/Applications/Xcode.app`, including the macOS 26 SDK or later. Complete Xcode's first launch before building. The compiler needs the Foundation Models macros. The deployment target is macOS 14 on Apple silicon. System-model-assisted layout requires macOS 26 or later and an available model. Older runtime versions have not all been tested.
 
 ```bash
 git clone https://github.com/richardsh3n/luobi.git
