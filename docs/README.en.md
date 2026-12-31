@@ -1,30 +1,34 @@
-# Luobi · 落笔
+# Luobi 落笔
 
-I sat down to write an engine lab report and ended up writing a Mac app for my pen plotter.
+[中文](../README.md)　[Source ZIP](https://github.com/richardsh3n/luobi/archive/refs/heads/main.zip)　[Device notes in Chinese](device.md)
 
-[中文](../README.md) · [Download source](https://github.com/richardsh3n/luobi/archive/refs/heads/main.zip) · [Sample sheets](../Resources/Engine.pdf)
+I study automotive engineering and write a lot of lab reports. I bought a pen plotter, had a hard time with the software on my Mac, and ended up writing my own. Luobi is what I use now.
 
-![Nine rows of readings being written in a printed form, followed by the torque curve](torque.gif)
+![Luobi on macOS with an engine test report open to a table and four plots](workspace.png)
 
-*Three columns and one plot from page 3, replayed from Luobi’s stroke paths. My plotter is considerably slower.*
+Our lab sheets come with the tables already printed. The tables sit in different places from one page to the next, so I added a draggable reference point. Each page keeps its own setting.
 
-That point at the top of the curve is 26.3 N·m at 1,700 rpm. It’s also sitting right there in the second column. I already had the numbers and the plot on my Mac. Now I had to put them on a sheet of paper that already had half the job printed on it.
+I added plotting because the same nine readings on this sheet go into four graphs. Now I enter the data once. If the axes are already on the paper, I mark the plot area and enter the axis limits so the pen draws just the points and the curve.
 
-Getting a pen to write “26.3” was one thing. Getting it into the right box, without tracing the box again, was the part I cared about. Then I turned the page.
+![Three columns of readings and the corresponding torque curve](torque.gif)
 
-![Luobi running on macOS with four plots linked to the same table](workspace.png)
+*An accelerated replay of the strokes from page 3. The blue header and grid are part of the paper.*
 
-## Try breaking the curve
+## Try the sample without a plotter
 
-The app opens on this page. Click **编辑本页数据** on the right. Find the row for **1700** and change **26.3** to **23.0**, then click **保存数据**. The peak in the top-left plot should turn into a dip. The power column stays as entered. Luobi plots the values you give it.
+Open page 3 of the engine report. Click **编辑本页数据**, change the torque at 1700 rpm from **26.3** to **23.0**, then click **保存数据**. A dip appears in the torque curve. Power has its own column and stays unchanged.
 
-Press **Shift–Command–B**. The printed grid disappears. The numbers stay exactly where they were. That’s what the pen will draw. **Command–B** brings the paper back.
+Press **⇧⌘B** to see just the pen strokes. Press **⌘B** to check them against the printed sheet. The [blank PDF](../Resources/Engine.pdf) and [sample readings](../Resources/Engine-Demo.csv) are included in the repository.
 
-The [readings](../Resources/Engine-Demo.csv) are made up. You can try this whole thing without a plotter. Export the strokes as a PDF with **Command–E** or save one page as SVG with **Shift–Command–E**.
+## Other paper and handwriting
 
-## Build it
+Use a PDF or photo as a background and draw boxes where you want the pen to write. Save a form or envelope layout as a `.luobi` file to reuse it. Export a PDF of the strokes, a single page as SVG, or a PNG showing the strokes over the original sheet.
 
-The UI is in Simplified Chinese. You’ll need an Apple silicon Mac and full [Xcode 26 or newer](https://developer.apple.com/support/xcode/) in `/Applications/Xcode.app`. Open Xcode once to finish setup.
+Luobi follows the centre lines of Chinese characters. You can also collect characters from photos of your own notes. Check the replay before plotting since a photo doesn't capture stroke order.
+
+## Build on Apple silicon
+
+Install the full [Xcode 26 or later](https://developer.apple.com/support/xcode/) at `/Applications/Xcode.app` and launch it once. Building requires the macOS 26 SDK or later. The deployment target is macOS 14. I haven't tested every OS version.
 
 ```bash
 git clone https://github.com/richardsh3n/luobi.git
@@ -33,16 +37,8 @@ bash build.sh
 open ./build/落笔.app
 ```
 
-The build needs the macOS 26 SDK or newer for Foundation Models. The app targets macOS 14 and up. I haven’t tested every older release. Editing and export work offline. Codex is optional.
+For a ZIP download, run the last two lines in the extracted folder. Layout works offline without an API key.
 
-## About the machine
+I use a JinQian (金千) BtWriter. For a dry run, choose **零点与书写 → 模拟器 → 进入模拟**. Verify travel limits, axis directions and pen lift before connecting hardware. GRBL support alone doesn't establish compatibility.
 
-Mine is a Jinqian BtWriter. Start in **零点与书写 → 模拟器 → 进入模拟**. Drag the A badge or the crosshair to move the reference on paper. That gesture won’t jog the machine. Set a fresh reference when you change sheets.
-
-A matching controller can become ready automatically. A GRBL label alone tells you very little about travel, axis direction or the pen lift. Check your own hardware before connecting. The public build was tested offline.
-
-If you own a different machine, [tell me what it is and how far you got](https://github.com/richardsh3n/luobi/issues/new?template=bug.md). Even “it didn’t show up” is useful. Please leave out device IDs and personal handwriting.
-
-If this saved you a few pages of copying, I’d appreciate a star.
-
-[GPL-3.0-only](../LICENSE) · [Third-party licenses](../THIRD_PARTY.md)
+[User guide](guide.md) · [Codex integration](../Bridge.md) · [Contributing](../CONTRIBUTING.md) · [GPL-3.0-only](../LICENSE) · [Third-party licences](../THIRD_PARTY.md)

@@ -1,10 +1,8 @@
-# 同一个字，试试两种写法
-
-有的字，单看连笔挺好看，放到表格里就认不清了。我想留两种写法，放回原稿里再选。这里用 SDT 在本机生成候选，挑完再导入落笔。
+# 用 SDT 在本机生成备选字形
 
 平时在落笔里选字不用装模型。下面的脚本只处理档案副本，不改手稿，也不连机器。
 
-## 用了谁的模型，改了什么
+## 模型来源与本地修改
 
 - 原项目为 [Disentangling Writer and Character Styles for Handwriting Generation](https://github.com/dailenson/SDT/tree/ba1da572c5c9947a192672e7de639987b878603f)。对照[作者的个人笔迹教程](https://github.com/dailenson/SDT/issues/43)实现。模型结构的上游代码在 local/models 下，保留 [MIT 许可证](local/SDT-LICENSE)。权重和数据需按各自提供方的使用条件单独获得。
 - 本地实现关闭了 ResNet 自动取权重，使用训练好的 SDT 状态字典。逐步解码缓存注意力的 K、V，按最大概率的混合分量及落笔状态输出。默认使用 CPU，--mps 可在 Apple 芯片 Mac 上试验。GPU 计算前显式展开批次共享的 K、V，避免广播带来的批次错位。--check 会在 CPU 上比对原版推理函数的前 16 步。忽略结束符之后的填充。
